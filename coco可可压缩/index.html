@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可可压缩 - Coco Compress</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- 引入可爱的圆润字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Quicksand:wght@400;600;700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+    <!-- 引入压缩库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fflate/0.8.2/fflate.min.js"></script>
+    <!-- 引入7z压缩库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/7z-wasm/0.1.1/7z-wasm.min.js"></script>
+    <script src="app.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 头部 -->
+        <header class="app-header">
+            <h1 class="app-title" data-i18n="app_name">可可压缩</h1>
+            <div class="language-switcher">
+                <button class="lang-btn" data-lang="zh-CN">中文</button>
+                <button class="lang-btn" data-lang="en-US">English</button>
+                <button class="lang-btn" data-lang="ja-JP">日本語</button>
+                <button class="lang-btn" data-lang="ko-KR">한국어</button>
+            </div>
+        </header>
+
+        <!-- 主要内容 -->
+        <main class="app-main">
+            <!-- 压缩功能区域 -->
+            <div class="compress-section">
+                <div class="input-section">
+                    <div class="upload-area" id="compress-upload-area">
+                        <div class="upload-icon">📁</div>
+                        <p data-i18n="drag_drop">拖拽文件到此处或点击上传</p>
+                        <input type="file" id="compress-file-input" multiple accept=".*">
+                        <button class="browse-btn" data-i18n="browse">浏览文件</button>
+                    </div>
+                    <div class="progress-container" id="compress-progress-container" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="compress-progress-fill"></div>
+                        </div>
+                        <span class="progress-text" id="compress-progress-text">0%</span>
+                    </div>
+                </div>
+
+                <div class="options-section">
+                    <div class="option-group">
+                        <label for="compress-format" data-i18n="compress_format">压缩格式：</label>
+                        <select id="compress-format">
+                            <option value="zip">ZIP</option>
+                            <option value="7z">7z</option>
+                            <option value="jar">JAR</option>
+                            <option value="tar">TAR</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="file-list" id="compress-file-list"></div>
+
+                <div class="action-section">
+                    <button class="action-btn primary" id="compress-btn" data-i18n="compress">开始压缩</button>
+                    <button class="action-btn secondary" id="clear-compress-btn" data-i18n="clear">清空</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 状态消息 -->
+        <div class="status-message" id="status-message"></div>
+    </div>
+
+    <!-- 语言资源 -->
+    <script src="locales.js"></script>
+</body>
+</html>
